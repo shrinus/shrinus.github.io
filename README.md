@@ -10,6 +10,7 @@ npm install          # once
 npm run dev          # live preview at http://localhost:4321 (drafts visible)
 npm run new -- "Title of my post" music photography   # new draft post
 npm run build        # what GitHub builds; output in dist/
+npm run cv           # rebuild public/Srinivasan_Arumugham_CV.pdf from ~/Documents/Resume (phone removed)
 ```
 
 Publish a post: set `draft: false` (or delete the line), commit, push. It is live a minute later.
@@ -22,7 +23,8 @@ Publish a post: set `draft: false` (or delete the line), commit, push. It is liv
 | Post topics (tags) | `TOPICS` in `src/content.config.ts` |
 | Photos page | drop images in `src/content/photos/`; the file name is the caption |
 | CV, projects, contact | `src/data/cv.ts` (a hand-kept copy of `~/Documents/Resume/resume.typ`) |
-| About page | `src/pages/about.astro` |
+| About page, headshot | `src/pages/about.astro`, `src/assets/headshot.jpg` |
+| CV PDF | `public/Srinivasan_Arumugham_CV.pdf`, made by `npm run cv` (commit it after) |
 | Home-page spectrum | `src/components/Spectrum.astro` |
 | Colors, fonts, themes | `src/styles/global.css` (themes are CSS-variable blocks) |
 

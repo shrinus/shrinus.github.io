@@ -1,10 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import headshot from '../assets/headshot.jpg';
 import { person, arts } from '../data/cv';
 import { inline } from '../lib/inline';
 ---
-<Base title="About">
-  <h1>About</h1>
+<Base title="About" image={headshot.src}>
+  <div class="hello">
+    <Image src={headshot} alt={`Photo of ${person.name}`} width={240} densities={[1, 2]} class="headshot" loading="eager" />
+    <h1>About</h1>
+  </div>
   <!-- DRAFT: written from the notes in resume.typ. Rewrite in your own voice. -->
   <div class="prose">
     <p>
@@ -41,6 +46,9 @@ import { inline } from '../lib/inline';
   </ul>
 </Base>
 <style>
+  .hello { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .hello h1 { margin: 0; }
+  .headshot { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
   .plain { list-style: none; padding: 0; }
   .plain li { margin: 0 0 0.6rem; }
 </style>

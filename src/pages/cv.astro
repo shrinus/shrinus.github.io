@@ -10,6 +10,7 @@ import { inline } from '../lib/inline';
     {person.location} · <a href={`mailto:${person.email}`}>{person.email}</a> ·
     <a href={person.github}>GitHub</a> · <a href={person.linkedin}>LinkedIn</a>
   </p>
+  <p><a class="pdf" href="/Srinivasan_Arumugham_CV.pdf">Download the full CV (PDF) ↓</a></p>
 
   <div class="section-head"><h2>Education</h2></div>
   {education.map((e) => <CvEntry e={e} />)}
@@ -43,6 +44,8 @@ import { inline } from '../lib/inline';
 </Base>
 
 <style>
+  .pdf { font-family: var(--font-mono); font-size: 0.85rem; border: 1px solid var(--accent); border-radius: 999px; padding: 0.2rem 0.8rem; text-decoration: none; }
+  .pdf:hover { background: var(--accent-soft); }
   .compact { padding-left: 1.1rem; }
   .compact li { margin: 0 0 0.7rem; font-size: 0.95em; }
   .skills { display: grid; grid-template-columns: 11rem 1fr; gap: 0.6rem 1rem; margin: 0; }
