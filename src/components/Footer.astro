@@ -1,0 +1,25 @@
+---
+import { person } from '../data/cv';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+---
+<footer class="wrap">
+  <div class="links meta">
+    <a href={`mailto:${person.email}`}>Email</a>
+    <a href={person.github}>GitHub</a>
+    <a href={person.linkedin}>LinkedIn</a>
+    <a href="/rss.xml">RSS</a>
+  </div>
+  <ThemeSwitcher />
+  <p class="meta">© {new Date().getFullYear()} {person.name} · {person.callsign}</p>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--rule); padding-top: 1.5rem; padding-bottom: 3rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+  }
+  .links { display: flex; gap: 1rem; }
+  .links a { color: var(--muted); text-decoration: none; }
+  .links a:hover { color: var(--accent); }
+  p { margin: 0; width: 100%; }
+</style>

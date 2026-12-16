@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, AREA_LABELS, type Area } from '../data/cv';
+import { inline } from '../lib/inline';
+const areas = Object.keys(AREA_LABELS) as Area[];
+---
+<Base title="Projects" description="Things I've built and am building: quantum devices, RF circuits, radio telescopes, synths, and software.">
+  <h1>Projects</h1>
+  <p class="meta">Research lives on the <a href="/cv/">CV</a>. This is everything else, newest first.</p>
+
+  <nav class="tags" aria-label="Filter projects">
+    <button class="tag on" data-area="all">all</button>
+    {areas.map((a) => <button class="tag" data-area={a}>{AREA_LABELS[a]}</button>)}
+  </nav>
+
+  <ul class="rows">
+    {projects.map((p) => (
+      <li id={p.id} data-areas={p.areas.join(' ')}>
+        <div class="top">
+          <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+          <span class="meta">{p.status === 'ongoing' && <span class="live">● </span>}{p.dates}</span>
+        </div>
+        <p>{p.summary}</p>
+        {p.bullets && <ul>{p.bullets.map((b) => <li set:html={inline(b)} />)}</ul>}
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-area]');
+  const items = document.querySelectorAll<HTMLElement>('[data-areas]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const a = b.dataset.area!;
+      buttons.forEach((x) => x.classList.toggle('on', x === b));
+      items.forEach((li) => (li.hidden = a !== 'all' && !li.dataset.areas!.split(' ').includes(a)));
+    }),
+  );
+</script>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0; }
+  button.tag { background: none; cursor: pointer; font-family: var(--font-mono); }
+  .rows > li { scroll-margin-top: 1rem; }
+  .rows > li:target h3 { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  h3 a { color: inherit; }
+  p { margin: 0.3rem 0 0; }
+  ul ul { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.92em; color: var(--muted); }
+  .live { color: var(--accent); }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { TOPICS } from '../../../content.config';
+import { getPosts } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return TOPICS.map((tag) => ({ params: { tag } }));
+}
+const { tag } = Astro.params;
+const all = await getPosts();
+const posts = all.filter((p) => p.data.tags.includes(tag as any));
+const used = TOPICS.filter((t) => all.some((p) => p.data.tags.includes(t)));
+---
+<Base title={`Writing: ${tag}`}>
+  <h1>Writing</h1>
+  <nav class="tags">
+    <a class="tag" href="/blog/">all</a>
+    {used.map((t) => <a class:list={['tag', { on: t === tag }]} href={`/blog/tag/${t}/`}>{t}</a>)}
+  </nav>
+  <PostList posts={posts} />
+</Base>
+<style>.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0; }</style>

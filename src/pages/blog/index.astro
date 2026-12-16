@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { TOPICS } from '../../content.config';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+const used = TOPICS.filter((t) => posts.some((p) => p.data.tags.includes(t)));
+---
+<Base title="Writing" description="Posts about my life, music, photography, ECE, and AI.">
+  <h1>Writing</h1>
+  <p class="meta">Life, music, photography, electrical engineering, AI. <a href="/rss.xml">RSS feed</a>.</p>
+  {used.length > 0 && (
+    <nav class="tags">
+      <a class="tag on" href="/blog/">all</a>
+      {used.map((t) => <a class="tag" href={`/blog/tag/${t}/`}>{t}</a>)}
+    </nav>
+  )}
+  <PostList posts={posts} />
+</Base>
+<style>.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0 1.5rem; }</style>

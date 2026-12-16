@@ -1,0 +1,75 @@
+---
+// A log-frequency axis from 10 Hz to ~3 PHz with the things I work on marked on it.
+// Each mark links somewhere. Positions are computed from real frequencies, so the
+// only hand-tuning is which label row (y) and which side (anchor) each label sits on.
+const F0 = 1, F1 = 15.5; // log10 Hz range
+const W = 720; // ≈ the column width in px, so text in the SVG renders near its real size
+const x = (hz: number) => ((Math.log10(hz) - F0) / (F1 - F0)) * W;
+const c = 299_792_458;
+const nm = (n: number) => c / (n * 1e-9);
+
+type Mark = { label: string; lo: number; hi?: number; y: number; anchor: 'start' | 'end'; href: string };
+const marks: Mark[] = [
+  { label: 'piano, flute, synths · audio', lo: 20, hi: 20e3, y: 72, anchor: 'start', href: '/projects/#synth' },
+  { label: 'hydrogen line · 1420 MHz', lo: 1.42e9, y: 98, anchor: 'end', href: '/projects/#vlbi' },
+  { label: 'transmon qubits · 5 GHz', lo: 5e9, y: 98, anchor: 'start', href: '/cv/#mirin' },
+  { label: 'PA & Ku-band LNA · 10–18 GHz', lo: 10e9, hi: 18e9, y: 46, anchor: 'start', href: '/projects/#pa' },
+  { label: 'InAs quantum dots · ~920 nm', lo: nm(920), y: 72, anchor: 'end', href: '/cv/#mirin' },
+  { label: 'µLED links & ion-trap photonics · 450–532 nm', lo: nm(532), hi: nm(450), y: 20, anchor: 'end', href: '/cv/#blumenthal' },
+];
+const ticks = [
+  [10, '10 Hz'], [1e3, '1 kHz'], [1e6, '1 MHz'], [1e9, '1 GHz'], [1e12, '1 THz'], [1e15, '1 PHz'],
+] as const;
+const AXIS = 130;
+const t0 = x(5e9), t1 = x(nm(920));
+---
+<figure class="spectrum">
+  <svg viewBox={`-10 0 ${W + 20} ${AXIS + 82}`} role="img" aria-labelledby="spec-title">
+    <title id="spec-title">What I work on, placed by frequency: from audio through radio and microwave to visible light.</title>
+    <line x1="0" x2={W} y1={AXIS} y2={AXIS} class="axis" />
+    {ticks.map(([hz, l]) => (
+      <g>
+        <line x1={x(hz)} x2={x(hz)} y1={AXIS - 4} y2={AXIS + 4} class="axis" />
+        <text x={x(hz)} y={AXIS + 20} class="tick" text-anchor="middle">{l}</text>
+      </g>
+    ))}
+    {marks.map((m) => {
+      const a = x(m.lo), b = m.hi ? x(m.hi) : a;
+      const lx = m.anchor === 'start' ? a : b;
+      return (
+        <a href={m.href} class="mark">
+          {m.hi && <rect x={a} y={AXIS - 5} width={Math.max(b - a, 3)} height="10" rx="2" />}
+          <line x1={lx} x2={lx} y1={AXIS - (m.hi ? 5 : 0)} y2={m.y + 5} class="lead" />
+          {!m.hi && <circle cx={a} cy={AXIS} r="4" />}
+          <text x={lx + (m.anchor === 'start' ? 6 : -6)} y={m.y + 4} text-anchor={m.anchor}>{m.label}</text>
+        </a>
+      );
+    })}
+    <a href="/cv/#mirin" class="thesis">
+      <path d={`M${t0},${AXIS + 6} C${t0},${AXIS + 58} ${t1},${AXIS + 58} ${t1},${AXIS + 6}`} />
+      <text x={(t0 + t1) / 2} y={AXIS + 70} text-anchor="middle">thesis: microwave photon ↔ optical photon</text>
+    </a>
+  </svg>
+  <!-- Small screens: the same marks as a list -->
+  <ul class="spectrum-list meta">
+    {[...marks].reverse().map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+  </ul>
+</figure>
+
+<style>
+  .spectrum { margin: 2.5rem 0 1rem; }
+  svg { width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
+  .axis { stroke: var(--muted); stroke-width: 1; }
+  .tick { font-size: 10.5px; fill: var(--muted); }
+  .mark text { font-size: 12px; fill: var(--fg); }
+  .mark .lead { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+  .mark circle, .mark rect { fill: var(--accent); }
+  .mark:hover text { fill: var(--accent); }
+  .thesis path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .thesis text { font-size: 11.5px; fill: var(--accent); }
+  .spectrum-list { display: none; list-style: none; padding: 0; margin: 0; }
+  @media (max-width: 640px) {
+    svg { display: none; }
+    .spectrum-list { display: grid; gap: 0.35rem; border-left: 2px solid var(--accent); padding-left: 0.9rem; }
+  }
+</style>

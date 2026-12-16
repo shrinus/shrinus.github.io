@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { fmtDate } from '../../lib/inline';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={d.title} description={d.description} image={d.cover?.src}>
+  <article>
+    <header class="post-head">
+      <span class="meta">
+        <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {d.updated && <> · updated {fmtDate(d.updated)}</>}
+        {d.draft && <> · <strong>draft</strong></>}
+      </span>
+      <h1>{d.title}</h1>
+      {d.description && <p class="desc">{d.description}</p>}
+      {d.tags.length > 0 && (
+        <div class="tags">{d.tags.map((t) => <a class="tag" href={`/blog/tag/${t}/`}>{t}</a>)}</div>
+      )}
+    </header>
+    {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ''} class="cover" widths={[720, 1440]} sizes="(max-width: 46rem) 100vw, 46rem" />}
+    <div class="prose"><Content /></div>
+  </article>
+  <nav class="pager meta">
+    {older ? <a href={`/blog/${older.id}/`}>← {older.data.title}</a> : <span />}
+    {newer && <a href={`/blog/${newer.id}/`}>{newer.data.title} →</a>}
+  </nav>
+</Base>
+
+<style>
+  .post-head { margin: 1rem 0 2rem; }
+  .post-head h1 { margin-top: 0.4rem; font-size: 2.3rem; }
+  .desc { font-size: 1.15em; color: var(--muted); font-style: italic; }
+  .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .cover { margin: 0 0 2rem; width: 100%; border-radius: 3px; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; }
+</style>

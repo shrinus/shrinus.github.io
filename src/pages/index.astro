@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Spectrum from '../components/Spectrum.astro';
+import PostList from '../components/PostList.astro';
+import { person, projects } from '../data/cv';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 5);
+const ongoing = projects.filter((p) => p.status === 'ongoing');
+---
+<Base>
+  <section class="intro">
+    <h1>Hi, I’m {person.short}.</h1>
+    <p class="lede">{person.tagline}</p>
+    <p>
+      I’m finishing an M.S. in electrical engineering at UC Santa Barbara, building a quantum transducer out of
+      quantum dot molecules. This is where I post what I’m working on, what I’m learning, and what I’m listening to.
+    </p>
+  </section>
+
+  <Spectrum />
+
+  <div class="section-head"><h2>Writing</h2><a href="/blog/">All posts →</a></div>
+  <PostList posts={posts} />
+
+  <div class="section-head"><h2>On the bench</h2><a href="/projects/">All projects →</a></div>
+  <ul class="rows">
+    {ongoing.map((p) => (
+      <li>
+        <a class="proj" href={`/projects/#${p.id}`}>{p.name}</a>
+        <p class="meta">{p.summary}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .intro { margin-top: 1.5rem; }
+  .lede { font-size: 1.3em; line-height: 1.45; }
+  .proj { color: var(--fg); text-decoration: none; font-family: var(--font-head); font-weight: var(--head-weight); }
+  .proj:hover { color: var(--accent); }
+  .rows .meta { margin: 0.2rem 0 0; font-size: 0.82rem; }
+</style>

@@ -1,0 +1,38 @@
+---
+import { person } from '../data/cv';
+const links = [
+  ['/blog/', 'Writing'],
+  ['/projects/', 'Projects'],
+  ['/photos/', 'Photos'],
+  ['/cv/', 'CV'],
+  ['/about/', 'About'],
+];
+const path = Astro.url.pathname;
+---
+<header class="wrap">
+  <a class="name" href="/">{person.name}</a>
+  <nav>
+    {links.map(([href, label]) => (
+      <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 0.5rem 1.5rem; padding-top: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .name {
+    font-family: var(--font-head); font-weight: var(--head-weight);
+    font-size: 1.2rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
+  nav a {
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);
+    text-decoration: none; padding: 0.15rem 0;
+  }
+  nav a:hover, nav a[aria-current] { color: var(--accent); }
+  nav a[aria-current] { border-bottom: 1px solid currentColor; }
+</style>

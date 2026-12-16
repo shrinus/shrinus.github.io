@@ -1,0 +1,23 @@
+---
+import type { Entry } from '../data/cv';
+import { inline } from '../lib/inline';
+interface Props { e: Entry }
+const { e } = Astro.props;
+---
+<article class="entry" id={e.id}>
+  <div class="top">
+    <h3>{e.title}</h3>
+    <span class="meta">{e.dates}</span>
+  </div>
+  <div class="org">{e.org}{e.where && <span class="meta"> · {e.where}</span>}</div>
+  {e.bullets.length > 0 && <ul>{e.bullets.map((b) => <li set:html={inline(b)} />)}</ul>}
+</article>
+
+<style>
+  .entry { margin: 0 0 1.75rem; scroll-margin-top: 1rem; }
+  .entry:target h3 { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .org { color: var(--muted); font-style: italic; }
+  ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+  li { margin: 0.25rem 0; font-size: 0.95em; }
+</style>

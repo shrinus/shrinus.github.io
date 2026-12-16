@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, arts } from '../data/cv';
+import { inline } from '../lib/inline';
+---
+<Base title="About">
+  <h1>About</h1>
+  <!-- DRAFT: written from the notes in resume.typ. Rewrite in your own voice. -->
+  <div class="prose">
+    <p>
+      I’m an electrical engineer at UC Santa Barbara. Most of what I do comes back to electromagnetics, at
+      every frequency I can get my hands on: single photons from quantum dots, 1420 MHz hydrogen-line radio,
+      10 GHz amplifiers, and audio.
+    </p>
+    <p>
+      The thread through my research started with probabilistic computing, led to quantum computing, and now
+      runs down to the devices that would implement them. My M.S. thesis is a transducer that turns a microwave
+      photon from a superconducting qubit into an optical one, using a pair of coupled quantum dots.
+    </p>
+    <p>
+      I like building my own instruments: a furnace for the teaching cleanroom, a new MBE system, a small
+      radio-telescope array, open-source test equipment, a CNC gantry, a synthesizer. The scale runs from
+      nanometer quantum dots to 140 km baselines.
+    </p>
+    <p>
+      Art matters to me as much as engineering: I play piano, flute, and guitar, and make media art. I also like
+      teaching. I took ECE 5 and the cleanroom course as a student and came back to help teach both. And I read
+      philosophy and the humanities.
+    </p>
+  </div>
+
+  <div class="section-head"><h2>Music & art</h2></div>
+  <ul class="plain">{arts.map((a) => <li set:html={inline(a)} />)}</ul>
+
+  <div class="section-head"><h2>Elsewhere</h2></div>
+  <ul class="plain meta">
+    <li>Email: <a href={`mailto:${person.email}`}>{person.email}</a></li>
+    <li>GitHub: <a href={person.github}>{person.github.replace('https://', '')}</a></li>
+    <li>LinkedIn: <a href={person.linkedin}>srinivasan-arumugham</a></li>
+    <li>Amateur radio: {person.callsign}</li>
+  </ul>
+</Base>
+<style>
+  .plain { list-style: none; padding: 0; }
+  .plain li { margin: 0 0 0.6rem; }
+</style>

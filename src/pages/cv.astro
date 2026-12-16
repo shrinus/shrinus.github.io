@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import CvEntry from '../components/CvEntry.astro';
+import { person, education, research, work, teaching, service, writing, skills, projects } from '../data/cv';
+import { inline } from '../lib/inline';
+---
+<Base title="CV" description={`Curriculum vitae of ${person.name}.`}>
+  <h1>Curriculum Vitae</h1>
+  <p class="meta">
+    {person.location} · <a href={`mailto:${person.email}`}>{person.email}</a> ·
+    <a href={person.github}>GitHub</a> · <a href={person.linkedin}>LinkedIn</a>
+  </p>
+
+  <div class="section-head"><h2>Education</h2></div>
+  {education.map((e) => <CvEntry e={e} />)}
+
+  <div class="section-head"><h2>Research</h2></div>
+  {research.map((e) => <CvEntry e={e} />)}
+
+  <div class="section-head"><h2>Work</h2></div>
+  {work.map((e) => <CvEntry e={e} />)}
+
+  <div class="section-head"><h2>Selected projects</h2><a href="/projects/">All projects →</a></div>
+  <ul class="compact">
+    {projects.slice(0, 7).map((p) => (
+      <li><a href={`/projects/#${p.id}`}>{p.name}</a> <span class="meta">{p.dates}</span><br />{p.summary}</li>
+    ))}
+  </ul>
+
+  <div class="section-head"><h2>Teaching</h2></div>
+  {teaching.map((e) => <CvEntry e={e} />)}
+
+  <div class="section-head"><h2>Leadership & service</h2></div>
+  {service.map((e) => <CvEntry e={e} />)}
+
+  <div class="section-head"><h2>Technical writing</h2></div>
+  <ul class="compact">{writing.map((w) => <li set:html={inline(w)} />)}</ul>
+
+  <div class="section-head"><h2>Skills</h2></div>
+  <dl class="skills">
+    {skills.map(([k, v]) => <><dt class="meta">{k}</dt><dd>{v}</dd></>)}
+  </dl>
+</Base>
+
+<style>
+  .compact { padding-left: 1.1rem; }
+  .compact li { margin: 0 0 0.7rem; font-size: 0.95em; }
+  .skills { display: grid; grid-template-columns: 11rem 1fr; gap: 0.6rem 1rem; margin: 0; }
+  .skills dt { padding-top: 0.2rem; }
+  .skills dd { margin: 0; font-size: 0.95em; }
+  @media (max-width: 640px) { .skills { grid-template-columns: 1fr; gap: 0.1rem; } .skills dd { margin-bottom: 0.7rem; } }
+</style>

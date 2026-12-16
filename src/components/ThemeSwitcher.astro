@@ -1,0 +1,36 @@
+---
+// Add a theme: define [data-theme='name'] in global.css, then list it here.
+const THEMES = [
+  ['paper', 'Paper'],
+  ['night', 'Night'],
+  ['lab', 'Lab'],
+];
+---
+<div class="themes" role="group" aria-label="Visual theme">
+  <span class="meta">Theme</span>
+  {THEMES.map(([id, label]) => <button type="button" data-set-theme={id}>{label}</button>)}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+  const mark = () =>
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === document.documentElement.dataset.theme)));
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      document.documentElement.dataset.theme = b.dataset.setTheme!;
+      localStorage.setItem('theme', b.dataset.setTheme!);
+      mark();
+    }),
+  );
+  mark();
+</script>
+
+<style>
+  .themes { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  button {
+    font: inherit; font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer;
+    background: none; color: var(--muted); border: 1px solid var(--rule);
+    border-radius: 999px; padding: 0.1rem 0.6rem;
+  }
+  button:hover, button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../lib/inline';
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p class="meta">Nothing here yet.</p>
+) : (
+  <ul class="rows">
+    {posts.map((p) => (
+      <li class="post">
+        <time class="meta" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+        <div>
+          <a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a>
+          {p.data.draft && <span class="tag">draft</span>}
+          {p.data.description && <p class="desc">{p.data.description}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .post { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; align-items: baseline; }
+  .title { color: var(--fg); text-decoration: none; font-family: var(--font-head); font-size: 1.15em; font-weight: var(--head-weight); }
+  .title:hover { color: var(--accent); }
+  .desc { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95em; }
+  @media (max-width: 640px) { .post { grid-template-columns: 1fr; } }
+</style>
